@@ -2,54 +2,58 @@
 {% if featured_events.size > 0 %}
 <div class="container featured-posts">
   <div class="row row-cols-1">
-  {% for event in featured_events limit: limit %}
-    {%- assign heading1 = event.event-type | default: event.title -%}
-    {%- capture heading2 -%} 
-      {%- if event.speaker -%}
-        {{ event.speaker }}
-        {%- if event.affil %} <span class="event-affiliation">({{ event.affil }})</span>
+  {% for event in featured_events %}
+    {%- assign master-date = site.time | date: "%s" | minus: 86400 -%}
+    {%- assign event-date = event.date | date: "%s" | plus: 0 -%}
+    {%- if event-date > master-date -%}
+      {%- assign heading1 = event.event-type | default: event.title -%}
+      {%- capture heading2 -%} 
+        {%- if event.speaker -%}
+          {{ event.speaker }}
+          {%- if event.affil %} <span class="event-affiliation">({{ event.affil }})</span>
+          {%- endif -%}
         {%- endif -%}
+      {%- endcapture -%}
+      {%- if event.event-type and event.title != event.event-type -%}
+        {%- assign heading3 = event.title -%}
+      {%- else -%}
+        {%- assign heading3 = -%}
       {%- endif -%}
-    {%- endcapture -%}
-    {%- if event.event-type and event.title != event.event-type -%}
-      {%- assign heading3 = event.title -%}
-    {%- else -%}
-      {%- assign heading3 = -%}
-    {%- endif -%}
-    <div class="card-item col">
-      <div class="card hoverable">
-        <div class="card-body">
-          <a href="{{ event.url | relative_url }}">
-            <div class="card-title">
-              <h3>{{ heading1 }}
-                {%- if heading2 -%}<br/>{{ heading2 }}{%- endif -%}
-              </h3>
-              <h4>{{ heading3 }}</h4>
-              <div class="post-meta">
-                {% include snippets/show_date.liquid 
-                  event=event
-                  -%}
-                {%- if event.location %}
-                  &nbsp;
-                  {% include snippets/show_location.liquid location=event.location %}
-                {%- endif %}
-                {% if categories != "" %}
-                  &nbsp; &middot; 
-                  {% for category in event.categories %}
+      <div class="card-item col">
+        <div class="card hoverable">
+          <div class="card-body">
+            <a href="{{ event.url | relative_url }}">
+              <div class="card-title">
+                <h3>{{ heading1 }}
+                  {%- if heading2 -%}<br/>{{ heading2 }}{%- endif -%}
+                </h3>
+                <h4>{{ heading3 }}</h4>
+                <div class="post-meta">
+                  {% include snippets/show_date.liquid 
+                    event=event
+                    -%}
+                  {%- if event.location %}
                     &nbsp;
-                    {% include snippets/show_category.liquid 
-                      category = category
-                      active = true
-                      %}
-                  {% endfor %}
-                {%- endif -%}
+                    {% include snippets/show_location.liquid location=event.location %}
+                  {%- endif %}
+                  {% if categories != "" %}
+                    &nbsp; &middot; 
+                    {% for category in event.categories %}
+                      &nbsp;
+                      {% include snippets/show_category.liquid 
+                        category = category
+                        active = true
+                        %}
+                    {% endfor %}
+                  {%- endif -%}
+                </div>
               </div>
+              <div class="card-text">{%- if event.description -%}{{ event.description }}{%- else -%}{{ event.content }}{%- endif -%}</div>
+              </a>
             </div>
-            <div class="card-text">{%- if event.description -%}{{ event.description }}{%- else -%}{{ event.content }}{%- endif -%}</div>
-            </a>
           </div>
-        </div>
-    </div>
+      </div>
+    {%- endif -%}
   {% endfor %}
   </div>
 </div>
