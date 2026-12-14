@@ -44,8 +44,8 @@ CLASS:PUBLIC
 {% assign start = "" -%}
 {%- assign end = "" -%}
 {%- include snippets/get_date.liquid event=post -%}
-DTSTART;TZ=Europe/Stockholm:{{ start | date: "%Y%m%dT%H%M%S" }}
-DTEND;TZ=Europe/Stockholm:{{ end | date: "%Y%m%dT%H%M%S" }}
+DTSTART;TZID=Europe/Stockholm:{{ start | date: "%Y%m%dT%H%M%S" }}
+DTEND;TZID=Europe/Stockholm:{{ end | date: "%Y%m%dT%H%M%S" }}
 DTSTAMP:{{ post.date | date: "%Y%m%dT%H%M%S" }}
 END:VEVENT{% endfor %}
 END:VCALENDAR
